@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { pointsFromDemon } from "@/lib/points";
-import { safeHref } from "@/lib/url";
+import { safeHref, videoHost } from "@/lib/url";
 import { youtubeThumbnail } from "@/lib/youtube";
 import { CatNum, Points, Readout } from "@/components/catalog";
 import { recentMove } from "@/lib/position";
+import { PcSidebar } from "@/components/pc-sidebar";
 
 type Demon = {
   id: number;
@@ -28,10 +29,17 @@ function Move({ diff }: { diff: number | null }) {
   );
 }
 
+// Subida/bajada en el diseño clásico, con los colores del historial de Pointercrate
+function PcMove({ diff }: { diff: number | null }) {
+  if (diff === null) return null;
+  return <span className={`pcr-move ${diff > 0 ? "is-up" : "is-down"}`}>{diff > 0 ? `▲ ${diff}` : `▼ ${-diff}`}</span>;
+}
+
 // ── Componente principal ──────────────────────────────────────────────────────
 
 export function DemonList({ demons, stats }: { demons: Demon[]; stats: { demons: number; players: number; completions: number } }) {
   const [query, setQuery] = useState("");
+  const [listOpen, setListOpen] = useState(false);
 
   const filtered = query.trim()
     ? demons.filter((d) => d.name.toLowerCase().includes(query.trim().toLowerCase()))
@@ -39,6 +47,7 @@ export function DemonList({ demons, stats }: { demons: Demon[]; stats: { demons:
 
   return (
     <>
+    <div className="only-cat">
       <div className="pc-stats-bar pc-caps">
         <span><strong className="pc-num">{stats.demons}</strong>demons</span>
         <span><strong className="pc-num">{stats.players}</strong>players</span>
@@ -152,6 +161,74 @@ export function DemonList({ demons, stats }: { demons: Demon[]; stats: { demons:
           <div className="pc-card pc-empty">No demons yet. Add one in Submit.</div>
         )}
       </section>
+    </div>
+
+    {/* ── Diseño clásico (calco de pointercrate.com/demonlist) ── */}
+    <div className="only-pc">
+      <div className="pcr-lists">
+        <button type="button" className="pcr-lists-btn" aria-expanded={listOpen} onClick={() => setListOpen(!listOpen)}>
+          Main List
+        </button>
+        {listOpen && (
+          <div className="pcr-dropdown">
+            <div className="pcr-search">
+              <input placeholder="Filter..." type="text" aria-label="Filter demons" value={query} onChange={(e) => setQuery(e.target.value)} />
+            </div>
+            <p>The demons the Eldenigas have beaten, hardest first. Higher positions award more points!</p>
+            <ul>
+              {filtered.map((d) => (
+                <li key={d.id}>
+                  <Link href={`/demon/${d.id}`}>#{d.position} - {d.name}<br /><i>{d.publisherName}</i></Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <div className="pcr-container">
+        <div className="pcr-left">
+          {filtered.map((demon) => (
+            <section key={demon.id} className="pcr-panel pcr-demon">
+              <a
+                className="pcr-thumb"
+                href={safeHref(demon.videoUrl)}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${demon.name} video`}
+                style={{ backgroundImage: `url('${youtubeThumbnail(demon.thumbnailVideoUrl || demon.videoUrl)}')` }}
+              />
+              <div className="pcr-byline">
+                <h2><Link href={`/demon/${demon.id}`}>#{demon.position} &ndash; {demon.name}</Link></h2>
+                <h3>published by <span className="pcr-under">{demon.publisherName}</span></h3>
+                <div className="pcr-score">
+                  {pointsFromDemon(demon.position).toFixed(2)} points &mdash; {demon.completions.length} {demon.completions.length === 1 ? "completion" : "completions"}
+                  <PcMove diff={recentMove(demon.positionHistory)} />
+                </div>
+                {demon.completions.some((c) => c.videoUrl.trim()) && (
+                  <details className="pcr-proofs">
+                    <summary>Video proofs</summary>
+                    <ul>
+                      {demon.completions.filter((c) => c.videoUrl.trim()).map((c) => (
+                        <li key={c.id}>
+                          <b>{c.player.name}</b> &ndash;{" "}
+                          <a className="pcr-link" href={safeHref(c.videoUrl)} target="_blank" rel="noreferrer">{videoHost(c.videoUrl)}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </div>
+            </section>
+          ))}
+          {filtered.length === 0 && (
+            <section className="pcr-panel">{demons.length ? <>No demons match &ldquo;{query}&rdquo;.</> : "No demons yet. Add one in Submit."}</section>
+          )}
+        </div>
+
+        <PcSidebar stats={stats} />
+      </div>
+    </div>
     </>
   );
 }

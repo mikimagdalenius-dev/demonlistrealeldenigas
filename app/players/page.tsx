@@ -3,6 +3,8 @@ import { pointsFromDemon } from "@/lib/points";
 import Link from "next/link";
 import { extractYouTubeId } from "@/lib/youtube";
 import { CatNum, Points, Readout } from "@/components/catalog";
+import { PcSidebar } from "@/components/pc-sidebar";
+import { StatsViewer } from "./stats-viewer";
 
 // ISR 60s; las acciones que afectan al ranking llaman revalidatePath("/players").
 export const revalidate = 60;
@@ -11,7 +13,7 @@ type PlayerWithStats = {
   id: number;
   name: string;
   completions: { videoUrl: string; demon: { id: number; name: string; position: number } }[];
-  progresses: { percentage: number; demon: { name: string; position: number } }[];
+  progresses: { percentage: number; demon: { id: number; name: string; position: number } }[];
 };
 
 function youtubeThumbnail(videoUrl: string): string | null {
@@ -32,7 +34,7 @@ export default async function PlayersPage() {
         },
         progresses: {
           include: {
-            demon: { select: { name: true, position: true } },
+            demon: { select: { id: true, name: true, position: true } },
           },
         },
       },
@@ -68,6 +70,7 @@ export default async function PlayersPage() {
         points,
         hardestTop5,
         hardest,
+        completionsSorted,
         progressRows,
       };
     })
@@ -78,6 +81,7 @@ export default async function PlayersPage() {
 
   return (
     <>
+    <div className="only-cat">
       <div className="pc-stats-bar pc-caps">
         <span><strong className="pc-num">{rows.length}</strong>players</span>
         <span><strong className="pc-num">{totalCompletions}</strong>completions</span>
@@ -163,6 +167,23 @@ export default async function PlayersPage() {
 
         {rows.length === 0 && <div className="pc-card pc-empty">No players yet.</div>}
       </section>
+    </div>
+
+    {/* ── Diseño clásico: Stats Viewer de Pointercrate ── */}
+    <div className="only-pc pcr-container pcr-page">
+      <div className="pcr-left">
+        <StatsViewer
+          rows={rows.map((r) => ({
+            id: r.id,
+            name: r.name,
+            points: r.points,
+            completed: r.completionsSorted.map((c) => c.demon),
+            progress: r.progressRows.map((p) => ({ ...p.demon, percentage: p.percentage })),
+          }))}
+        />
+      </div>
+      <PcSidebar />
+    </div>
     </>
   );
 }

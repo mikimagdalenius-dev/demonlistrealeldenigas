@@ -11,6 +11,15 @@ export function safeHref(url: string): string {
   }
 }
 
+/** Nombre del sitio de un vídeo ("youtube.com"), como enseña Pointercrate en "Video Proof". */
+export function videoHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "video";
+  }
+}
+
 /**
  * Trimea, añade https:// si falta protocolo y valida http/https.
  * Empty string in → empty string out (no lanza). Throws "Invalid URL"

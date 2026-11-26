@@ -15,3 +15,6 @@ prisma/prisma/
 .env*.local
 *.tsbuildinfo
 .openclaw
+
+# Capturas para enseñar en Obsidian (no van a la web)
+capturas/

@@ -20,7 +20,11 @@ Las notas técnicas están en `CLAUDE.md`, y el diseño en `PRODUCT.md`, `DESIGN
 
 - Miki aprueba cada push por separado, porque cada push publica la web.
 
-## Estado (10/11/2026)
+## Estado (26/11/2026)
+
+- **Hecho, sin publicar:** botón para cambiar entre el catálogo negro y un diseño clásico tipo Pointercrate, en todas las páginas. Falta que Miki lo pruebe y apruebe el push.
+
+### Antes (10/11/2026)
 
 - Rediseño "catálogo negro" hecho y publicado. Último commit: 953c70b.
 - **Sin verificar:**
@@ -74,3 +78,17 @@ Las notas técnicas están en `CLAUDE.md`, y el diseño en `PRODUCT.md`, `DESIGN
   - toda la interfaz en inglés.
 - **Resto de páginas:** Players y Submit con el mismo estilo.
 - **Imagen para compartir (OG):** enseña el #01.
+
+### 26/11/2026: botón para cambiar de diseño (muestra, sin publicar)
+- **Lo que pidió Miki:** a unos les gusta mucho el catálogo negro y otros lo odian, así que un botón para cambiar a un segundo diseño calcado a Pointercrate.
+- **Cómo funciona:** el botón está en la barra de arriba («Classic style» / «New style»). El diseño elegido se guarda en el navegador de cada uno; las páginas siguen siendo estáticas y no parpadean al cargar.
+- **Diseño clásico:** hecho a partir del CSS público de Pointercrate (licencia MIT): Montserrat, paneles con borde discontinuo, «#1 – Nombre», columna lateral con botones azules, menú hamburguesa en el móvil y pie oscuro. Los cuadrados azules del fondo son un dibujo propio (no la imagen de Pointercrate) y el logo dice ELDENIGAS con la fuente Norwester.
+- **Muestra:** primero se hizo solo la portada. A Miki le gustó ("es muy parecida") y pidió adaptarlo a cómo funciona nuestra lista, que no es como Pointercrate.
+- **Resto de páginas, con nuestros datos:**
+  - lista: subidas y bajadas (▲/▼) y «Video proofs» de cada completado; columna lateral con info de la lista, cómo van los puntos, Submit y Stats Viewer;
+  - demon: flechas ‹ › al anterior y al siguiente, vídeo, datos (posición, puntos, completados, mejor y peor posición), historial con filas verdes/rojas/amarillas y una tabla de «Records» con completados (100 %, en negrita, con vídeo) y progresos;
+  - Players: como el Stats Viewer de Pointercrate, con buscador y ranking a la izquierda y ficha del jugador a la derecha (el top 5 en negrita y sus progresos);
+  - Submit, admin, carga y error: mismo HTML de siempre, vestido solo con CSS.
+- **Arreglo de paso:** la lista arrastrable del admin daba dos errores en la consola (un `<div>` dentro de la tabla y un id que cambiaba). Corregido. Primera vez que se revisa el admin con la sesión iniciada.
+- **Comprobado:** capturas de todas las páginas en PC y móvil en los dos diseños, sin errores en la consola, y `next build` correcto (las páginas siguen siendo estáticas).
+- **Capturas:** en Obsidian, `Galerías/Demonlist - capturas.md`.

@@ -1,0 +1,1068 @@
+/* ── Diseño clásico: calco de pointercrate.com/demonlist ───────────────────────
+   Valores tomados de su CSS público (github.com/stadust/pointercrate, licencia MIT).
+   Solo se aplica con <html data-theme="pc">; el botón de la barra lo cambia. */
+
+:root:not([data-theme="pc"]) .only-pc,
+[data-theme="pc"] .only-cat {
+  display: none !important;
+}
+
+@font-face {
+  font-family: "Norwester";
+  src: url("/norwester.otf") format("opentype");
+  font-display: swap;
+}
+
+[data-theme="pc"] {
+  color-scheme: light;
+  --pcr-text: #444446;
+  --pcr-accent: #222;
+  --pcr-blue: #0881c6;
+  --pcr-blue-hover: #076696;
+  --pcr-blue-click: #055075;
+  --pcr-hover: #ddd;
+  --pcr-border: lightgray;
+  --pcr-ok-bg: rgb(238, 255, 228);
+  --pcr-error-bg: #fdd;
+  --pcr-warn-bg: #fffadd;
+  background: #fff;
+  scrollbar-color: auto;
+}
+
+[data-theme="pc"] body {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--pcr-text);
+  background: transparent; /* el blanco va en <html> para que se vean los cuadrados */
+  -webkit-font-smoothing: auto;
+}
+
+[data-theme="pc"] ::selection {
+  background: #b3d4fc;
+  color: inherit;
+}
+
+[data-theme="pc"] a {
+  color: var(--pcr-accent);
+}
+
+[data-theme="pc"] a:hover {
+  text-decoration: none;
+}
+
+[data-theme="pc"] :focus-visible {
+  outline: 2px solid var(--pcr-blue);
+  outline-offset: 1px;
+}
+
+[data-theme="pc"] .pc-shell {
+  max-width: none;
+  margin: 0;
+  padding: 70px 0 0; /* hueco de la barra fija */
+  min-height: calc(100vh - 90px);
+}
+
+/* ── Barra superior ── */
+
+.pcr-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(50% - 1072px / 2);
+  background: #fff;
+  opacity: 0.95;
+  border-bottom: 1px solid var(--pcr-border);
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.pcr-logo {
+  margin-right: auto;
+  padding: 5px 20px;
+  font-family: "Norwester", var(--font-montserrat), sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--pcr-text) !important;
+}
+
+.pcr-logo small {
+  font-size: 12px;
+  color: var(--pcr-blue);
+  margin-left: 2px;
+}
+
+.pcr-nav-items {
+  display: flex;
+  height: 100%;
+}
+
+.pcr-nav-item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 20px;
+  color: var(--pcr-text) !important;
+  background: #fff;
+  border: 0;
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.8s ease;
+}
+
+.pcr-nav-item small {
+  font-size: 50%;
+  text-transform: none;
+}
+
+.pcr-nav-item:hover {
+  background: var(--pcr-hover);
+}
+
+.pcr-theme-btn {
+  font-size: 0.7em;
+  text-transform: none;
+}
+
+/* Cuadrados azules a los lados, como el fondo de Pointercrate (dibujo propio) */
+@media (min-width: 1300px) {
+  .pcr-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/side-left.svg") left top / 170px auto repeat-y, url("/side-right.svg") right top / 170px auto repeat-y;
+  }
+}
+
+/* ── Paneles ── */
+
+.pcr-panel {
+  position: relative;
+  padding: 20px;
+  margin: 30px 10px;
+  text-align: center;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+  border: 1px dashed var(--pcr-border);
+}
+
+.pcr-panel h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: 0.5em 0;
+  text-align: center;
+  color: var(--pcr-text);
+}
+
+.pcr-panel h3 {
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0.3em 0;
+}
+
+.pcr-panel p {
+  margin: 1em 0;
+}
+
+.pcr-underlined {
+  border-bottom: 1px solid var(--pcr-border);
+  padding-bottom: 0.5em;
+}
+
+.pcr-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+  border: 0;
+  background: var(--pcr-blue);
+  color: #fff !important;
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.8s ease;
+}
+
+.pcr-button:hover {
+  background: var(--pcr-blue-hover);
+}
+
+.pcr-button:active {
+  background: var(--pcr-blue-click);
+  color: #eee !important;
+}
+
+/* ── Selector de lista (Main List) ── */
+
+.pcr-lists {
+  position: relative;
+  z-index: 10;
+  max-width: 1072px;
+  margin: 0 auto;
+  display: flex;
+  background: #fff;
+  border: 1px dashed var(--pcr-border);
+  border-top: 0;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+}
+
+.pcr-lists-btn {
+  flex: 1;
+  padding: 10px 20px;
+  border: 0;
+  background: #fff;
+  color: var(--pcr-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.8s ease;
+}
+
+.pcr-lists-btn:hover,
+.pcr-lists-btn[aria-expanded="true"] {
+  background: var(--pcr-hover);
+}
+
+.pcr-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  opacity: 0.95;
+  text-align: center;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+  border: 1px dashed var(--pcr-border);
+}
+
+.pcr-dropdown p {
+  margin: 10px;
+}
+
+.pcr-search {
+  display: flex;
+  margin: 10px;
+  border: 1px solid #999;
+}
+
+.pcr-search input {
+  flex: 1;
+  margin: 5px;
+  padding: 0 5px;
+  height: 2em;
+  border: 0;
+  border-left: 1px solid #555;
+  border-right: 1px solid #555;
+  outline: none;
+  color: var(--pcr-text);
+  background: #fff;
+}
+
+.pcr-dropdown ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pcr-dropdown li {
+  flex-grow: 1;
+  width: 200px;
+  min-width: 200px;
+}
+
+.pcr-dropdown li a {
+  display: block;
+  padding: 10px calc(10px + 0.5%);
+  transition: all 0.8s ease;
+}
+
+.pcr-dropdown li a:hover {
+  background: var(--pcr-hover);
+}
+
+.pcr-dropdown i {
+  font-variant: small-caps;
+  font-size: 0.8em;
+}
+
+/* ── Columnas ── */
+
+.pcr-container {
+  display: flex;
+  max-width: 1072px;
+  margin: 0 auto;
+}
+
+.pcr-left {
+  flex: 1 1 0;
+  max-width: 70%;
+}
+
+.pcr-right {
+  flex: 1 1 0;
+  max-width: 30%;
+}
+
+.pcr-right p,
+.pcr-right li {
+  font-size: 0.8em;
+}
+
+.pcr-info-list {
+  margin: 0 0 0.5em;
+  padding: 0;
+  list-style: none;
+  line-height: 30px;
+  font-variant: small-caps;
+}
+
+.pcr-info-list b {
+  font-size: 1.25em;
+  color: var(--pcr-accent);
+}
+
+/* ── Panel de demon ── */
+
+.pcr-demon {
+  display: flex;
+  align-items: center;
+}
+
+.pcr-thumb {
+  flex: 0 0 30%;
+  aspect-ratio: 16 / 9;
+  background: #000 center / cover no-repeat;
+}
+
+.pcr-byline {
+  flex: 1;
+  min-width: 0;
+  padding-left: 15px;
+  text-align: left;
+}
+
+.pcr-byline h2 {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.pcr-byline h3 {
+  text-align: left;
+}
+
+.pcr-under {
+  color: var(--pcr-accent);
+  border-bottom: 2px solid var(--pcr-accent);
+}
+
+.pcr-score {
+  color: var(--pcr-text);
+  font-size: 0.8em;
+  font-weight: 300;
+}
+
+/* ── Pie ── */
+
+.pcr-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 10px;
+  background: #171921;
+  color: #ddd;
+  font-size: 0.75em;
+  font-weight: 300;
+  box-shadow: 0 -1px 10px 6px #171921;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Pantallas estrechas (mismos cortes que Pointercrate) ── */
+
+.pcr-burger {
+  display: none;
+}
+
+@media (max-width: 1071px) {
+  .pcr-nav {
+    padding: 0;
+  }
+
+  /* Menú hamburguesa, como Pointercrate en pantallas estrechas */
+  .pcr-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 32px;
+    height: 27px;
+    margin-right: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .pcr-burger span {
+    height: 5px;
+    background: var(--pcr-text);
+  }
+
+  .pcr-nav-items {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    height: auto;
+    flex-direction: column;
+    background: #fff;
+    box-shadow: 0 7px 10px 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .pcr-nav-items.is-open {
+    display: flex;
+  }
+
+  .pcr-nav-item {
+    height: 50px;
+    align-items: flex-start;
+  }
+
+  .pcr-container {
+    flex-wrap: wrap;
+  }
+
+  .pcr-left,
+  .pcr-right {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .pcr-right {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .pcr-right .pcr-panel {
+    flex: 1 1 200px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pcr-nav {
+    font-size: 0.85em;
+  }
+
+  .pcr-logo {
+    padding: 5px 10px;
+    font-size: 18px;
+  }
+
+  .pcr-logo small {
+    display: none;
+  }
+
+
+  .pcr-demon {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 0 15px;
+  }
+
+  .pcr-thumb {
+    flex-basis: auto;
+    width: 100%;
+    box-shadow: 1px -53px 26px -20px #fff inset;
+  }
+
+  .pcr-byline {
+    margin-top: -10px;
+    padding: 0 15px;
+    font-size: 80%;
+  }
+}
+
+/* ══ Piezas con nuestros datos (que Pointercrate no tiene igual) ══════════════ */
+
+.pcr-page {
+  padding-top: 10px;
+}
+
+.pcr-link {
+  color: blue !important;
+}
+
+.pcr-link::after {
+  content: " \2197";
+  font-size: 0.85em;
+}
+
+.pcr-move {
+  margin-left: 8px;
+  padding: 1px 6px;
+  font-weight: bold;
+  border: 1px solid;
+}
+
+.pcr-move.is-up {
+  background: var(--pcr-ok-bg);
+  border-color: #a8ff93;
+  color: #074d07;
+}
+
+.pcr-move.is-down {
+  background: var(--pcr-error-bg);
+  border-color: #ff9393;
+  color: #4d0707;
+}
+
+.pcr-proofs {
+  margin-top: 6px;
+  font-size: 0.8em;
+}
+
+.pcr-proofs summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--pcr-blue);
+}
+
+.pcr-proofs ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.6;
+}
+
+/* ── Página de demon ── */
+
+.pcr-demon-heading {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 0.6em 0 0.3em;
+  font-size: 2.2em;
+  font-weight: bold;
+  color: var(--pcr-text);
+}
+
+.pcr-demon-heading a {
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.pcr-demon-heading a:first-child {
+  justify-self: end;
+}
+
+.pcr-demon-heading a:last-child {
+  justify-self: start;
+}
+
+.pcr-video {
+  width: 90%;
+  margin: 15px 5%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.pcr-level-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.pcr-level-info span {
+  flex-grow: 1;
+  margin: 5px 10px;
+}
+
+.pcr-panel h4 {
+  font-size: 0.8em;
+  margin: 0.4em 0;
+}
+
+.pcr-table {
+  width: 90%;
+  margin: 10px 5% 0;
+  border-collapse: collapse;
+}
+
+.pcr-table th {
+  height: 3em;
+  padding: 6px;
+  background: var(--pcr-blue);
+  color: #fff;
+}
+
+.pcr-table td {
+  line-height: 2em;
+  text-indent: 5px;
+}
+
+.pcr-table tr {
+  background: #fefeff;
+}
+
+.pcr-table tr:nth-child(even) {
+  background: #e6eeff;
+}
+
+.pcr-history {
+  font-weight: bold;
+}
+
+.pcr-history tr,
+.pcr-history tr:nth-child(even) {
+  background: var(--pcr-warn-bg);
+  color: #4d4707;
+}
+
+.pcr-history tr.moved-up {
+  background: var(--pcr-ok-bg);
+  color: #074d07;
+}
+
+.pcr-history tr.moved-down {
+  background: var(--pcr-error-bg);
+  color: #4d0707;
+}
+
+/* ── Stats Viewer ── */
+
+.pcr-viewer h2.pcr-underlined {
+  padding-bottom: 10px;
+}
+
+.pcr-viewer-body {
+  display: flex;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.pcr-paginator {
+  flex: 0 0 35%;
+  max-width: 35%;
+}
+
+.pcr-paginator .pcr-search {
+  margin: 0 0 10px;
+}
+
+.pcr-paginator .pcr-search input {
+  border-left: 0;
+}
+
+.pcr-selection-list {
+  max-height: 600px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #999;
+  font-size: 80%;
+}
+
+.pcr-selection-list button {
+  display: block;
+  width: 100%;
+  padding: 5px;
+  border: 0;
+  background: #fff;
+  color: var(--pcr-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.8s ease;
+}
+
+.pcr-selection-list button:hover,
+.pcr-selection-list button.is-active {
+  background: var(--pcr-hover);
+}
+
+.pcr-selection-list b {
+  color: var(--pcr-accent);
+}
+
+.pcr-selection-list i {
+  font-size: 70%;
+  color: #444;
+  padding-left: 5px;
+}
+
+.pcr-muted {
+  padding: 5px;
+  color: #888;
+}
+
+.pcr-viewer-content {
+  flex: 1;
+  min-width: 0;
+  margin-left: 10px;
+  text-align: center;
+}
+
+.pcr-viewer-content h2 {
+  margin-top: 0.2em;
+}
+
+.pcr-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+  margin: 10px 0 18px;
+}
+
+.pcr-stats-grid b {
+  font-size: 1.1em;
+}
+
+.pcr-stats-grid span {
+  font-size: 0.9em;
+}
+
+.pcr-viewer-content h3 {
+  font-size: 1.1em;
+  margin: 0.8em 0 0.3em;
+}
+
+.pcr-demon-cloud {
+  margin: 0 !important;
+  font-size: 0.8em;
+  line-height: 1.7;
+}
+
+.pcr-demon-cloud a.is-top {
+  font-size: 1.15em;
+  font-weight: bold;
+}
+
+/* ══ Páginas que solo cambian de ropa: Submit, admin, carga y error ═══════════
+   Mismo HTML que el catálogo negro; aquí se viste como un panel de Pointercrate. */
+
+[data-theme="pc"] .pc-shell > :not(.only-pc):not(.only-cat) {
+  max-width: 1072px;
+  margin: 30px auto;
+  padding: 0 10px;
+}
+
+/* Editor y login traen su margen en línea: aquí se fuerza el hueco bajo la barra */
+[data-theme="pc"] .pc-shell > .pc-form {
+  margin-top: 30px !important;
+  margin-bottom: 30px !important;
+}
+
+[data-theme="pc"] .pc-form,
+[data-theme="pc"] .pc-card {
+  padding: 20px;
+  background: #fff;
+  border: 1px dashed var(--pcr-border);
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-caps {
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  text-transform: none;
+  color: var(--pcr-text) !important;
+}
+
+[data-theme="pc"] .pc-demon-title {
+  font-size: 1.5em;
+  font-weight: bold;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  text-transform: none;
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-section-head {
+  justify-content: center;
+  font-size: 1.3em;
+  border-bottom-color: var(--pcr-border);
+}
+
+[data-theme="pc"] .pc-form label {
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  text-transform: none;
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-form input,
+[data-theme="pc"] .pc-select,
+[data-theme="pc"] .pc-form-sheet form input,
+[data-theme="pc"] .pc-form-sheet form .pc-select {
+  height: 2em;
+  padding: 0 5px;
+  font-size: 1em;
+  color: var(--pcr-text);
+  background-color: #fff;
+  border: 1px solid var(--pcr-border);
+  caret-color: auto;
+}
+
+[data-theme="pc"] .pc-select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--pcr-text) 50%), linear-gradient(135deg, var(--pcr-text) 50%, transparent 50%);
+  padding-right: 40px;
+}
+
+[data-theme="pc"] .pc-select option {
+  background: #fff;
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-form input:focus,
+[data-theme="pc"] .pc-select:focus {
+  border-color: var(--pcr-blue);
+}
+
+[data-theme="pc"] .pc-form input:user-invalid {
+  border-bottom-color: #f77e39;
+}
+
+[data-theme="pc"] .pc-form-sheet form > div {
+  border-bottom-color: var(--pcr-border);
+}
+
+[data-theme="pc"] .pc-form-sheet form > div:focus-within {
+  border-bottom-color: var(--pcr-blue);
+}
+
+[data-theme="pc"] .pc-submit-tabs {
+  border: 1px dashed var(--pcr-border);
+}
+
+[data-theme="pc"] .pc-submit-tab {
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  text-transform: none;
+  color: var(--pcr-text);
+  padding: 10px 20px;
+  transition: all 0.8s ease;
+}
+
+[data-theme="pc"] .pc-submit-tab + .pc-submit-tab {
+  border-left: 1px dashed var(--pcr-border);
+}
+
+[data-theme="pc"] .pc-submit-tab:hover {
+  background: var(--pcr-hover);
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-submit-tab.is-active {
+  background: #fff;
+  color: var(--pcr-blue);
+  padding-right: 20px;
+}
+
+[data-theme="pc"] .pc-submit-tab.is-active::after {
+  display: none;
+}
+
+[data-theme="pc"] .pc-btn {
+  justify-content: center;
+  padding: 10px 20px;
+  border: 0;
+  background: var(--pcr-blue);
+  color: #fff !important;
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  text-transform: none;
+  transition: all 0.8s ease;
+}
+
+[data-theme="pc"] .pc-btn::after {
+  display: none;
+}
+
+[data-theme="pc"] .pc-btn:hover {
+  background: var(--pcr-blue-hover);
+  color: #fff !important;
+}
+
+[data-theme="pc"] .pc-btn:disabled {
+  opacity: 0.7;
+  background: var(--pcr-blue);
+  color: #fff !important;
+}
+
+[data-theme="pc"] .pc-btn-secondary {
+  background: #fff;
+  color: var(--pcr-text) !important;
+  border: 1px solid var(--pcr-border);
+}
+
+[data-theme="pc"] .pc-btn-secondary:hover {
+  background: var(--pcr-hover);
+  color: var(--pcr-text) !important;
+}
+
+[data-theme="pc"] .pc-btn-danger {
+  background: #ff003c;
+  color: #fff !important;
+}
+
+[data-theme="pc"] .pc-btn-danger:hover {
+  background: #ff2457;
+}
+
+[data-theme="pc"] .pc-form-sheet form > button.pc-btn-secondary {
+  padding: 5px 10px;
+  font-size: 0.85em;
+}
+
+[data-theme="pc"] .pc-btn-small {
+  padding: 5px 10px;
+  font-size: 0.85em;
+}
+
+[data-theme="pc"] .pc-toast {
+  padding: 5px 15px;
+  font-size: 0.9em;
+}
+
+[data-theme="pc"] .pc-toast-ok {
+  background: var(--pcr-ok-bg);
+  border-color: #a8ff93;
+  color: #074d07;
+}
+
+[data-theme="pc"] .pc-toast-error {
+  background: var(--pcr-error-bg);
+  border-color: #ff9393;
+  color: #4d0707;
+}
+
+[data-theme="pc"] .pc-table {
+  font-size: 0.95em;
+}
+
+[data-theme="pc"] .pc-table th {
+  background: var(--pcr-blue);
+  color: #fff;
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  text-transform: none;
+  border: 0;
+}
+
+[data-theme="pc"] .pc-table td {
+  border-bottom: 0;
+}
+
+[data-theme="pc"] .pc-table tbody tr td {
+  background: #fefeff;
+}
+
+[data-theme="pc"] .pc-table tbody tr:nth-child(even) td {
+  background: #e6eeff;
+}
+
+[data-theme="pc"] .pc-table tbody tr:hover td {
+  background: var(--pcr-hover);
+}
+
+[data-theme="pc"] .pc-table .is-strong {
+  font-weight: bold;
+  color: var(--pcr-accent);
+}
+
+[data-theme="pc"] .pc-table .is-muted,
+[data-theme="pc"] .pc-empty {
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-drag-handle {
+  color: #999;
+}
+
+[data-theme="pc"] .pc-drag-handle:hover {
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-thumb-pick {
+  border-color: var(--pcr-border);
+  color: var(--pcr-text);
+}
+
+[data-theme="pc"] .pc-thumb-pick.is-selected {
+  border: 2px solid var(--pcr-blue);
+}
+
+[data-theme="pc"] .pc-skeleton {
+  background: #fff;
+  border: 1px dashed var(--pcr-border);
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="pc"] .pc-skeleton-block {
+  background: #eee;
+}
+
+[data-theme="pc"] .pc-list-only {
+  gap: 30px;
+}
+
+@media (max-width: 1071px) {
+  .pcr-page {
+    padding: 0 0 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pcr-hide-mobile {
+    display: none;
+  }
+
+  .pcr-demon-heading {
+    font-size: 1.6em;
+  }
+
+  .pcr-viewer-body {
+    flex-direction: column;
+  }
+
+  .pcr-paginator {
+    max-width: 100%;
+  }
+
+  .pcr-selection-list {
+    max-height: 260px;
+  }
+
+  .pcr-viewer-content {
+    margin: 15px 0 0;
+  }
+}

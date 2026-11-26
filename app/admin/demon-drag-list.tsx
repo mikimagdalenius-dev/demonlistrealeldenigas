@@ -165,6 +165,8 @@ export function DemonDragList({
   return (
     <div style={{ opacity: isPending ? 0.6 : 1, transition: "opacity 0.2s" }}>
       <div className="pc-card" style={{ overflowX: "auto" }}>
+        {/* DndContext fuera de <table> (mete un <div> de accesibilidad) e id fijo para que no cambie al hidratar */}
+        <DndContext id="admin-demons" sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <table className="pc-table">
           <thead>
             <tr>
@@ -176,7 +178,6 @@ export function DemonDragList({
               <th className="is-right" style={{ width: 180 }}>Actions</th>
             </tr>
           </thead>
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
             <SortableContext items={demons.map((d) => d.id)} strategy={verticalListSortingStrategy}>
               <tbody>
                 {demons.map((demon) => (
@@ -196,8 +197,8 @@ export function DemonDragList({
                 )}
               </tbody>
             </SortableContext>
-          </DndContext>
         </table>
+        </DndContext>
       </div>
     </div>
   );

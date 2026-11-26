@@ -1,12 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Montserrat } from "next/font/google";
 import { Navbar } from "@/components/navbar";
+import { themeScript } from "@/components/theme-toggle";
 import "./globals.css";
+import "./pointercrate.css";
 
 const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-archivo",
+  display: "swap",
+});
+
+// Fuente del diseño clásico (Pointercrate)
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -54,12 +64,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${archivo.variable} ${montserrat.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <div className="pc-page">
           <Navbar />
           <main className="pc-shell">{children}</main>
-          <footer className="pc-footer pc-caps">by @miki.ls</footer>
+          <footer className="pc-footer pc-caps only-cat">by @miki.ls</footer>
+          <footer className="pcr-footer only-pc">
+            <span>Demonlist Eldenigas · by @miki.ls</span>
+            <span>Not affiliated with RobTop Games or pointercrate.com</span>
+          </footer>
         </div>
       </body>
     </html>
