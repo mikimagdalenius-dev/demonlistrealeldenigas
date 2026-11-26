@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ThemeToggle } from "./theme-toggle";
 
 const tabs = [
   { href: "/", label: "Main List" },
@@ -40,7 +39,6 @@ export function Navbar() {
               </Link>
             );
           })}
-          <ThemeToggle className="pc-tab pc-theme-btn" />
         </nav>
       </div>
     </header>
@@ -67,7 +65,6 @@ export function Navbar() {
               {tab.label}
             </Link>
           ))}
-          <ThemeToggle className="pcr-nav-item pcr-theme-btn" />
         </div>
       </nav>
     </header>

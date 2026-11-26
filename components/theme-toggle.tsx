@@ -12,6 +12,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   return (
     <button type="button" onClick={toggle} className={className} title="Switch design">
+      <span aria-hidden="true">◐</span>{" "}
       <span className="only-cat">Classic style</span>
       <span className="only-pc">New style</span>
     </button>

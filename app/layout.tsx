@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Montserrat } from "next/font/google";
 import { Navbar } from "@/components/navbar";
-import { themeScript } from "@/components/theme-toggle";
+import { ThemeToggle, themeScript } from "@/components/theme-toggle";
 import "./globals.css";
 import "./pointercrate.css";
 
@@ -73,6 +73,7 @@ export default function RootLayout({
           <Navbar />
           <main className="pc-shell">{children}</main>
           <footer className="pc-footer pc-caps only-cat">by @miki.ls</footer>
+          <ThemeToggle className="theme-fab" />
           <footer className="pcr-footer only-pc">
             <span>Demonlist Eldenigas · by @miki.ls</span>
             <span>Not affiliated with RobTop Games or pointercrate.com</span>

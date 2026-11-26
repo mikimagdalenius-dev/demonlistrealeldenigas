@@ -128,9 +128,50 @@
   background: var(--pcr-hover);
 }
 
-.pcr-theme-btn {
-  font-size: 0.7em;
+
+/* ── Botón flotante para cambiar de diseño (abajo a la derecha, en los dos) ── */
+
+.theme-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border: 1px solid var(--rule-strong);
+  background: var(--ground);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-fab:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+[data-theme="pc"] .theme-fab {
+  border: 0;
+  background: var(--pcr-blue);
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-stretch: 100%;
   text-transform: none;
+  box-shadow: 0 0 20px 3px rgba(0, 0, 0, 0.2);
+  transition: all 0.8s ease;
+}
+
+[data-theme="pc"] .theme-fab:hover {
+  background: var(--pcr-blue-hover);
+  box-shadow: 5px 5px 20px 0 rgba(0, 0, 0, 0.5);
 }
 
 /* Cuadrados azules a los lados, como el fondo de Pointercrate (dibujo propio) */
