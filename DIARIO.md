@@ -22,7 +22,7 @@ Las notas técnicas están en `CLAUDE.md`, y el diseño en `PRODUCT.md`, `DESIGN
 
 ## Estado (26/11/2026)
 
-- **Hecho, sin publicar:** botón para cambiar entre el catálogo negro y un diseño clásico tipo Pointercrate, en todas las páginas. Falta que Miki lo pruebe y apruebe el push.
+- **Publicado:** botón para cambiar entre el catálogo negro y un diseño clásico tipo Pointercrate, en todas las páginas (commit 1104e9b). Comprobado en Vercel con los datos reales, sin errores.
 
 ### Antes (10/11/2026)
 
@@ -79,7 +79,7 @@ Las notas técnicas están en `CLAUDE.md`, y el diseño en `PRODUCT.md`, `DESIGN
 - **Resto de páginas:** Players y Submit con el mismo estilo.
 - **Imagen para compartir (OG):** enseña el #01.
 
-### 26/11/2026: botón para cambiar de diseño (muestra, sin publicar)
+### 26/11/2026: botón para cambiar de diseño (publicado)
 - **Lo que pidió Miki:** a unos les gusta mucho el catálogo negro y otros lo odian, así que un botón para cambiar a un segundo diseño calcado a Pointercrate.
 - **Cómo funciona:** el botón está en la barra de arriba («Classic style» / «New style»). El diseño elegido se guarda en el navegador de cada uno; las páginas siguen siendo estáticas y no parpadean al cargar.
 - **Diseño clásico:** hecho a partir del CSS público de Pointercrate (licencia MIT): Montserrat, paneles con borde discontinuo, «#1 – Nombre», columna lateral con botones azules, menú hamburguesa en el móvil y pie oscuro. Los cuadrados azules del fondo son un dibujo propio (no la imagen de Pointercrate) y el logo dice ELDENIGAS con la fuente Norwester.
@@ -92,3 +92,4 @@ Las notas técnicas están en `CLAUDE.md`, y el diseño en `PRODUCT.md`, `DESIGN
 - **Arreglo de paso:** la lista arrastrable del admin daba dos errores en la consola (un `<div>` dentro de la tabla y un id que cambiaba). Corregido. Primera vez que se revisa el admin con la sesión iniciada.
 - **Comprobado:** capturas de todas las páginas en PC y móvil en los dos diseños, sin errores en la consola, y `next build` correcto (las páginas siguen siendo estáticas).
 - **Capturas:** en Obsidian, `Galerías/Demonlist - capturas.md`.
+- **Publicado:** Miki lo aprobó ("me parece muy correcto, publícalo"). Commit 1104e9b; la web de Vercel ya lo enseña con los datos reales y sin errores en la consola. Ya está verificado el despliegue con datos reales.
